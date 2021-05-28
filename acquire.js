@@ -1,4 +1,5 @@
 const agent = require("secret-agent");
+const examine = require("./examine");
 const { print } = require("./util");
 const { nitterInstancesPage } = require("./config");
 
@@ -19,13 +20,15 @@ const getNitterLinks = async links => {
 		if (url === instancesEnd) finished = true;
 		if (started && !finished && !isCertLink(url)) nitterLinks.push(url);
 		if (url === instancesStart) started = true;
-
 	}
 	return nitterLinks;
 };
 
 (async () => {
-	await agent.configure({ browserEmulatorId: "chrome-latest" });
+	await agent.configure({
+		browserEmulatorId: "chrome-latest",
+		blockedResourceTypes: ["All"],
+	});
 	await agent.goto(nitterInstancesPage);
 	await agent.waitForPaintingStable();
 
@@ -35,9 +38,7 @@ const getNitterLinks = async links => {
 	const links = await agent.document.querySelectorAll("a");
 	const nitterLinks = await getNitterLinks(links);
 
-	nitterLinks.forEach(nitterLink => print(nitterLink));
-	print("-------------------------------------");
-	print("DONE");
+	nitterLinks.forEach(async nitterLink => await examine(nitterLink));
 
 	await agent.close();
 })();
