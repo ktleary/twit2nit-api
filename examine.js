@@ -10,7 +10,7 @@ const examineInstance = async instanceUrl => {
 	try {
 		const agent = await createAgent();
 		const testUrl = buildTestUrl(instanceUrl);
-		print(`\n ${testUrl}`);
+		print(`\n${testUrl}`);
 		let resource = await agent.goto(testUrl);
 		let statusCode = await resource.response.statusCode;
 		print(statusCode);
