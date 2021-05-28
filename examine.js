@@ -1,4 +1,4 @@
-const createAgent = require("agent");
+const createAgent = require("./agent");
 const { nitterTestUser } = require("./config");
 const { newURL, print } = require("./util");
 
@@ -10,7 +10,7 @@ const examineInstance = async instanceUrl => {
 	try {
 		const agent = await createAgent();
 		const testUrl = buildTestUrl(instanceUrl);
-		print(testUrl);
+		print(`\n ${testUrl}`);
 		let resource = await agent.goto(testUrl);
 		let statusCode = await resource.response.statusCode;
 		print(statusCode);
