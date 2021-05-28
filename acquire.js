@@ -1,4 +1,4 @@
-const agent = require("secret-agent");
+const createAgent = require("./agent");
 const examine = require("./examine");
 const { print } = require("./util");
 const { nitterInstancesPage } = require("./config");
@@ -24,25 +24,30 @@ const getNitterLinks = async links => {
 	return nitterLinks;
 };
 
-(async () => {
-	await agent.configure({
-		browserEmulatorId: "chrome-latest",
-		blockedResourceTypes: ["All"],
-	});
-	await agent.goto(nitterInstancesPage);
-	await agent.waitForPaintingStable();
+const getGoodInstances = async nitterLinks => {
+	const goodInstances = [];
+	for (const nitterLink of nitterLinks) {
+		const result = await examine(nitterLink);
+		result
+			? goodInstances.push(nitterLink)
+			: print(`Bad status on ${nitterLink}: ${result} \n`);
+	}
+	return goodInstances;
+};
 
-	print("\n-- PRINTING location.href ---------");
-	print(await agent.url);
+async function acquireInstances() {
+	try {
+		const agent = await createAgent();
+		await agent.goto(nitterInstancesPage);
+		await agent.waitForPaintingStable();
+		const links = await agent.document.querySelectorAll("a");
+		const nitterLinks = await getNitterLinks(links);
+		const goodInstances = await getGoodInstances(nitterLinks);
+		await agent.close();
+		return goodInstances;
+	} catch (error) {
+		print(`Error: ${error}`);
+	}
+}
 
-	const links = await agent.document.querySelectorAll("a");
-	const nitterLinks = await getNitterLinks(links);
-
-	nitterLinks.forEach(async nitterLink => await examine(nitterLink));
-
-	await agent.close();
-})();
-
-/*
-See examples such as: github.com/ulixee/secret-agent/blob/main/examples/news.ycombinator.com.ts
-*/
+module.exports = acquireInstances;
