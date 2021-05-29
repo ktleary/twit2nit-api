@@ -1,4 +1,4 @@
-const acquireInstances = require("./index");
+const acquireInstances = require("./acquire");
 const { print } = require("./util");
 
 async function main() {

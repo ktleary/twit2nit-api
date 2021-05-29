@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Nitter Direct</title>
+    <meta
+      name="description"
+      content="Nitter Direct redirects Twitter links to an available Nitter instance."
+    />
+    <style>
+      @charset "UTF-8";
+      body {
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans",
+          "Helvetica Neue", sans-serif;
+        line-height: 1.4;
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 0 10px;
+        color: #dbdbdb;
+        background: #202b38;
+        text-rendering: optimizeLegibility;
+      }
+      button,
+      input,
+      textarea {
+        transition: background-color 0.1s linear, border-color 0.1s linear,
+          color 0.1s linear, box-shadow 0.1s linear, transform 0.1s ease;
+      }
+
+      h1 {
+        font-size: 2.2em;
+        margin-top: 0;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        margin-bottom: 12px;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      strong {
+        color: #ffffff;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      b,
+      strong,
+      th {
+        font-weight: 600;
+      }
+      a[href^="mailto"]::before {
+        content: "📧 ";
+      }
+
+      a[href^="tel"]::before {
+        content: "📞 ";
+      }
+
+      a[href^="sms"]::before {
+        content: "💬 ";
+      }
+
+      button,
+      input[type="submit"],
+      input[type="button"],
+      input[type="checkbox"] {
+        cursor: pointer;
+      }
+
+      input:not([type="checkbox"]):not([type="radio"]),
+      select {
+        display: block;
+      }
+
+      input,
+      select,
+      button,
+      textarea {
+        color: #ffffff;
+        background-color: #161f27;
+        font-family: inherit;
+        font-size: inherit;
+        margin-right: 6px;
+        margin-bottom: 6px;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        outline: none;
+      }
+
+      input:not([type="checkbox"]):not([type="radio"]),
+      select,
+      button,
+      textarea {
+        -webkit-appearance: none;
+      }
+
+      textarea {
+        margin-right: 0;
+        width: 100%;
+        box-sizing: border-box;
+        resize: vertical;
+      }
+
+      button,
+      input[type="submit"],
+      input[type="button"] {
+        padding-right: 30px;
+        padding-left: 30px;
+      }
+
+      button:hover,
+      input[type="submit"]:hover,
+      input[type="button"]:hover {
+        background: #324759;
+      }
+
+      input:focus,
+      select:focus,
+      button:focus,
+      textarea:focus {
+        box-shadow: 0 0 0 2px #0096bfab;
+      }
+
+      input[type="checkbox"]:active,
+      input[type="radio"]:active,
+      input[type="submit"]:active,
+      input[type="button"]:active,
+      button:active {
+        transform: translateY(2px);
+      }
+
+      input:disabled,
+      select:disabled,
+      button:disabled,
+      textarea:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      ::-webkit-input-placeholder {
+        color: #a9a9a9;
+      }
+
+      :-ms-input-placeholder {
+        color: #a9a9a9;
+      }
+
+      ::-ms-input-placeholder {
+        color: #a9a9a9;
+      }
+
+      ::placeholder {
+        color: #a9a9a9;
+      }
+
+      a {
+        text-decoration: none;
+        color: #41adff;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <h1>Twit2Nit</h1>
+
+      <h2>Redirect Twitter to available Nitter instances</h2>
+
+      <p>
+        Enter a Twitter username and press "go" to be redirected to a nitter
+        instance serving that profile.
+      </p>
+      <div>
+        <input id="username" placeholder="username" /><button
+          onclick="document.location.href=username.value"
+        >
+          GO
+        </button>
+      </div>
+      <p>
+        [Nitter](https://nitter.net/) is an alternative frontend for Twitter.
+        There are many [public nitter
+        instances](https://github.com/zedeus/nitter/wiki/Instances) which have
+        varying levels of uptime. Some instances are rate limited, presumably
+        due to high demand.
+      </p>
+      <p>
+        The purpose of this site is to redirect you to a public instance that is
+        known to be running and not rate limited. This should help distribute
+        the load more evenly across instances so they do not get rate limited as
+        often.
+      </p>
+
+      <p>
+        This site pings each public instance listed in [the
+        wiki](https://github.com/zedeus/nitter/wiki/Instances) every five
+        minutes to check if they are rate limited.
+      </p>
+      <p>
+        You can append any valid Twitter/Nitter URL to this page to be
+        redirected. For example:
+      </p>
+      <p></p>
+      <ul>
+        <li>
+          [/chicagostock](/chicagostock) will redirect you to stockcats profile.
+        </li>
+        <li>
+          [/chicagostock/rss](/chicagostock/rss) will redirect you to the RSS
+          feed for my profile.
+        </li>
+        <li>
+          [Chicagostock/status/1397727976754659329#m](Chicagostock/status/1397727976754659329#m)
+          will redirect you to a specific tweet.
+        </li>
+      </ul>
+
+      <footer>
+        <div>
+          Original by <a href="https://twitter.com/mccrmx">Chris McCormick</a>.
+        </div>
+        <div>
+          <a href="https://github.com/chr15m/twiiit.com"
+            >Source code on GitHub</a
+          >.
+        </div>
+        <div>Forked by <a href="https://sr.ht/~djlooop">djlooop</a></div>
+        <div>
+          <a href="https://git.sr.ht/~djlooop/twit2nit">Twit2Nit Source</a>
+          <br />
+          <img
+            src="builds.sr.ht status](https://builds.sr.ht/~djlooop/nitter-redirect.svg)](https://builds.sr.ht/~djlooop/nitter-redirect?"
+          />
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -3,8 +3,6 @@ const examine = require("./examine");
 const { print } = require("./util");
 const { nitterInstancesPage } = require("./config");
 
-// const processText = x => print(x);
-
 const certLinkText = "ssllabs";
 
 const isCertLink = link => link.indexOf(certLinkText) > -1;
