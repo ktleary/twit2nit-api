@@ -1,6 +1,6 @@
 const createAgent = require("./agent");
 const examine = require("./examine");
-const { print } = require("./util");
+const { getOrigin, print } = require("./util");
 const { nitterInstancesPage } = require("./config");
 
 const certLinkText = "ssllabs";
@@ -27,7 +27,7 @@ const getGoodInstances = async nitterLinks => {
 	for (const nitterLink of nitterLinks) {
 		const result = await examine(nitterLink);
 		result
-			? goodInstances.push(nitterLink)
+			? goodInstances.push(getOrigin(nitterLink))
 			: print(`Bad status on ${nitterLink}: ${result} \n`);
 	}
 	return goodInstances;

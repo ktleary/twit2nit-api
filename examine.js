@@ -1,9 +1,9 @@
 const createAgent = require("./agent");
 const { nitterTestUser } = require("./config");
-const { newURL, print } = require("./util");
+const { getOrigin, print } = require("./util");
 
-const getOrigin = url => newURL(url).origin;
 const buildTestUrl = url => getOrigin(url).concat(nitterTestUser);
+
 const statusOk = code => code > 199 && code < 300;
 
 const examineInstance = async instanceUrl => {

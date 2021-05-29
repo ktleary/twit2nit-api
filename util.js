@@ -8,4 +8,12 @@ const getRandomListItem = list => list[randomListItem(list)];
 const instanceWithPath = (instances, path) =>
 	instances.length && getRandomListItem(instances).concat(path);
 
-module.exports = { getRandomListItem, instanceWithPath, newURL, print };
+const getOrigin = url => newURL(url).origin;
+
+module.exports = {
+	getOrigin,
+	getRandomListItem,
+	instanceWithPath,
+	newURL,
+	print,
+};

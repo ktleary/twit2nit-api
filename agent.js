@@ -11,3 +11,4 @@ const createAgent = async options => {
 };
 
 module.exports = createAgent;
+certbot -d termite.moe,www.termite.moe,twit2nit.xyz,www.twit2nit.xyz --expand
