@@ -5,10 +5,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>Nitter Direct</title>
+    <title>Twit2Nit</title>
     <meta
       name="description"
-      content="Nitter Direct redirects Twitter links to an available Nitter instance."
+      content="Twit2Nit redirects Twitter resources to an available Nitter instance."
     />
     <style>
       @charset "UTF-8";
@@ -190,7 +190,8 @@
       <h2>Redirect Twitter to available Nitter instances</h2>
 
       <p>
-        Enter a Twitter username and press "GO" to be redirected to a nitter
+        Enter a Twitter username or URL and press "GO" to be redirected to a
+        <a href="https://nitter.net/">Nitter</a>
         instance serving that profile.
       </p>
       <div>
@@ -204,23 +205,20 @@
         <a href="https://nitter.net/">Nitter</a> is an alternative frontend for
         Twitter. There are many
         <a href="https://github.com/zedeus/nitter/wiki/">public</a> Instances)
-        which have varying levels of uptime, likley due to rate limits.
+        which have varying levels of uptime, likely due to rate limits.
       </p>
       <p>
-        This site redirects you to a public instance that is known to be running
-        and not rate limited. This should help distribute the load more evenly
-        across instances so they do not get rate limited as often.
+        This site works by checking intances listed on the
+        <a href="https://github.com/zedeus/nitter/wiki/Instances"
+          >github nitter instances</a
+        >
+        every five minutes to estimate their availability.
       </p>
+
       <p>
-        This site checks each public instance listed on
-        <a href="https://github.com/zedeus/nitter/wiki/Instances">github</a>
-        every five minutes to check if they are rate limited.
+        Additionally, you can append any valid Twitter/Nitter URL to this page
+        to be redirected. For example:
       </p>
-      <p>
-        You can append any valid Twitter/Nitter URL to this page to be
-        redirected. For example:
-      </p>
-      <p></p>
       <ul>
         <li>
           <a href="/waybackmachine">/waybackmachine</a> will redirect you to the
@@ -240,18 +238,16 @@
 
       <footer>
         <div>
-          Twit2Nit is forked from the original TWIIIT.com by
-          <a href="https://twitter.com/mccrmx">Chris McCormick</a>.
-        </div>
-        <div>
+          Twit2Nit is based on <a href="twiiit.com">TWIIIT.com</a> by
+          <a href="https://twitter.com/mccrmx">Chris McCormick</a>
+          . Original source code:
           <a href="https://github.com/chr15m/twiiit.com"
             >TWIIT Source code on GitHub</a
           >.
         </div>
-        <div>
+        <p>Twit2Nit has added an ability to paste Twitter URLs in addition to usernames, which is useful when copying a posted twitter link on mobile.
           <a href="https://git.sr.ht/~djlooop/twit2nit">Twit2Nit Source</a>
-          <br />
-        </div>
+        </p>
       </footer>
     </main>
   </body>
