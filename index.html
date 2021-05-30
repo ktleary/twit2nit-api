@@ -10,6 +10,9 @@
       name="description"
       content="Twit2Nit redirects Twitter resources to an available Nitter instance."
     />
+    <meta http-equiv="EXPIRES" content="Mon, 22 Jul 2020 11:12:01 GMT" />
+    <meta name="KEYWORDS" content="twitter, nitter, redirect, twit2nit" />
+    <META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
     <style>
       @charset "UTF-8";
       body {
@@ -196,7 +199,7 @@
       </p>
       <div>
         <input id="username" placeholder="username" /><button
-          onclick="document.location.href=username.value"
+          onclick="document.location.href='/'.concat(username.value)"
         >
           GO
         </button>
@@ -245,8 +248,13 @@
             >TWIIT Source code on GitHub</a
           >.
         </div>
-        <p>Twit2Nit has added an ability to paste Twitter URLs in addition to usernames, which is useful when copying a posted twitter link on mobile.
+        <p>
+          Twit2Nit has added an ability to paste Twitter URLs in addition to
+          usernames, which is useful when copying a posted twitter link on
+          mobile.
           <a href="https://git.sr.ht/~djlooop/twit2nit">Twit2Nit Source</a>
+          Twit2Nit is GPL-v3 licensed, privacy respecting and and uses no
+          cookies or trackers.
         </p>
       </footer>
     </main>

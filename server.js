@@ -2,7 +2,12 @@ const express = require("express");
 const acquireInstances = require("./acquire");
 const morgan = require("morgan");
 const { createAccessLog } = require("./logging");
-const { instanceWithPath, print, getRandomListItem } = require("./util");
+const {
+	checkForUrl,
+	getRandomListItem,
+	instanceWithPath,
+	print,
+} = require("./util");
 const { checkInterval } = require("./config");
 
 async function serve() {
@@ -29,7 +34,10 @@ async function serve() {
 	});
 
 	app.get("/*", async (req, res) => {
-		const selectedPath = await instanceWithPath(instances, req.path);
+		const selectedPath = await instanceWithPath(
+			instances,
+			checkForUrl(req.path)
+		);
 		/* eslint-disable indent */
 		instances
 			? res.redirect(selectedPath)
