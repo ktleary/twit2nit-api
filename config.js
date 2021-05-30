@@ -17,6 +17,15 @@ const testPages = freeze({
 	liveMoreStablePage: "https://nitter.pussthecat.org/internetarchive",
 });
 
+const testInstances = [
+	"https://nitter.pussthecat.org",
+	"https://nitter.fdn.fr",
+	"https://nitter.1d4.us",
+	"https://nitter.kavin.rocks",
+	"https://nitter-home.kavin.rocks",
+	"https://nitter.cc",
+];
+
 module.exports = {
 	checkInterval,
 	logFile,
@@ -24,5 +33,6 @@ module.exports = {
 	logPath,
 	nitterInstancesPage,
 	nitterTestUser,
+	testInstances,
 	testPages,
 };

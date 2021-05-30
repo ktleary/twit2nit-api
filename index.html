@@ -12,7 +12,7 @@
     />
     <meta http-equiv="EXPIRES" content="Mon, 22 Jul 2020 11:12:01 GMT" />
     <meta name="KEYWORDS" content="twitter, nitter, redirect, twit2nit" />
-    <META HTTP-EQUIV="PRAGMA" CONTENT="NO-CACHE">
+    <meta http-equiv="PRAGMA" content="NO-CACHE" />
     <style>
       @charset "UTF-8";
       body {
@@ -184,22 +184,33 @@
         text-decoration: underline;
       }
     </style>
+
+    <script type="text/javascript">
+   // http://localhost:8888/?name=[object%20HTMLInputElement]&ts=1622367548000
+
+      const makeLocation = (name, ts) => `/?name=${name}&ts=${ts}`;
+
+      function submitName() {
+        const ts = new Date().getTime();
+        const name = document.getElementById("name").value;
+        const location = makeLocation(name, ts);
+        document.location.href = location;
+      }
+    </script>
   </head>
 
   <body>
     <main>
       <h1>Twit2Nit</h1>
-
       <h2>Redirect Twitter to available Nitter instances</h2>
-
       <p>
         Enter a Twitter username or URL and press "GO" to be redirected to a
         <a href="https://nitter.net/">Nitter</a>
         instance serving that profile.
       </p>
       <div>
-        <input id="username" placeholder="username" /><button
-          onclick="document.location.href='/'.concat(username.value)"
+        <input id="name" placeholder="Username or URL" /><button
+          onclick="submitName()"
         >
           GO
         </button>
