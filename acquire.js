@@ -19,6 +19,7 @@ const getNitterLinks = async links => {
 		if (started && !finished && !isCertLink(url)) nitterLinks.push(url);
 		if (url === instancesStart) started = true;
 	}
+	print({nitterLinks});
 	return nitterLinks;
 };
 
