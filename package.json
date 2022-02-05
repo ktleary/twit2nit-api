@@ -21,16 +21,16 @@
   "author": "community",
   "license": "GPL-3.0-or-later",
   "devDependencies": {
-    "ava": "^3.15.0",
-    "eslint": "^7.32.0"
+    "ava": "^4.0.1",
+    "eslint": "^8.8.0"
   },
   "dependencies": {
     "@secret-agent/chrome-88-0": "^4324.182.0",
     "@secret-agent/chrome-app": "^1.0.0",
-    "express": "^4.17.1",
+    "express": "^4.17.2",
     "mkdirp": "^1.0.4",
     "morgan": "^1.10.0",
-    "rotating-file-stream": "^2.1.5",
-    "secret-agent": "^1.5.9"
+    "rotating-file-stream": "^3.0.2",
+    "secret-agent": "^1.6.4"
   }
 }

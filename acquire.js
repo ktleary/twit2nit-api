@@ -5,9 +5,9 @@ const { nitterInstancesPage } = require("./config");
 
 const certLinkText = "ssllabs";
 
-const isCertLink = link => link.indexOf(certLinkText) > -1;
+const isCertLink = (link) => link.indexOf(certLinkText) > -1;
 
-const getNitterLinks = async links => {
+const getNitterLinks = async (links) => {
 	const instancesStart = "#list-of-public-nitter-instances";
 	const instancesEnd = "#tor-hidden-service";
 	const nitterLinks = [];
@@ -19,11 +19,11 @@ const getNitterLinks = async links => {
 		if (started && !finished && !isCertLink(url)) nitterLinks.push(url);
 		if (url === instancesStart) started = true;
 	}
-	print({nitterLinks});
+	print({ nitterLinks });
 	return nitterLinks;
 };
 
-const getGoodInstances = async nitterLinks => {
+const getGoodInstances = async (nitterLinks) => {
 	const goodInstances = [];
 	for (const nitterLink of nitterLinks) {
 		const result = await examine(nitterLink);
@@ -34,7 +34,8 @@ const getGoodInstances = async nitterLinks => {
 	return goodInstances;
 };
 
-async function acquireInstances() {
+// eslint-disable-next-line no-unused-vars
+async function LEGACYacquireInstances() {
 	try {
 		const agent = await createAgent();
 		await agent.goto(nitterInstancesPage);
@@ -47,6 +48,20 @@ async function acquireInstances() {
 	} catch (error) {
 		print(`Error: ${error}`);
 	}
+}
+function acquireInstances() {
+	return [
+		" nitter.42l.fr",
+		" nitter.pussthecat.org",
+		" nitter.nixnet.services",
+		" nitter.fdn.fr",
+		" nitter.1d4.us	",
+		" nitter.kavin.rocks",
+		" nitter.unixfox.eu	",
+		" nitter.domain.glass",
+		" nitter.eu	",
+		" nitter.namazso.eu",
+	];
 }
 
 module.exports = acquireInstances;

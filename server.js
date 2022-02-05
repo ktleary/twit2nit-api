@@ -11,6 +11,7 @@ async function serve() {
 	app.use(morgan("combined", { stream: createAccessLog() }));
 
 	let instances = await acquireInstances();
+	console.log(instances);
 	setInterval(async () => {
 		instances = await acquireInstances();
 	}, checkInterval);
