@@ -51,16 +51,16 @@ async function LEGACYacquireInstances() {
 }
 function acquireInstances() {
 	return [
-		" nitter.42l.fr",
-		" nitter.pussthecat.org",
-		" nitter.nixnet.services",
-		" nitter.fdn.fr",
-		" nitter.1d4.us	",
-		" nitter.kavin.rocks",
-		" nitter.unixfox.eu	",
-		" nitter.domain.glass",
-		" nitter.eu	",
-		" nitter.namazso.eu",
+		"https://nitter.42l.fr/",
+		"https://nitter.pussthecat.org/",
+		"https://nitter.nixnet.services/",
+		"https://nitter.fdn.fr/",
+		"https://nitter.1d4.us/",
+		"https://nitter.kavin.rocks/",
+		"https://nitter.unixfox.eu/",
+		"https://nitter.domain.glass/",
+		"https://nitter.eu/",
+		"https://nitter.namazso.eu/",
 	];
 }
 
