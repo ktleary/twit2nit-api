@@ -35,7 +35,7 @@ const removeLeadingSlash = (pathname) => {
 };
 
 const checkForUrl = (maybeUrl) => {
-	if (maybeUrl.indexOf("http") === -1) return maybeUrl;
+	if (maybeUrl.startsWith("http")) return maybeUrl;
 	//remove initial slash from req.path
 	const unslashed = removeLeadingSlash(maybeUrl);
 	if (!isUrl(unslashed)) return maybeUrl;

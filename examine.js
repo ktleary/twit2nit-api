@@ -1,11 +1,8 @@
-const createAgent = require("./agent");
 const { nitterTestUser } = require("./config");
 const { getOrigin, print } = require("./util");
 const isReachable = require("is-reachable");
 
 const buildTestUrl = (url) => getOrigin(url).concat(nitterTestUser);
-
-const statusOk = (code) => code > 199 && code < 300;
 
 const examineInstance = async (instanceUrl) => {
 	try {

@@ -1,27 +1,5 @@
-const createAgent = require("./agent");
 const examine = require("./examine");
 const { getOrigin, print } = require("./util");
-const { nitterInstancesPage } = require("./config");
-
-const certLinkText = "ssllabs";
-
-const isCertLink = (link) => link.indexOf(certLinkText) > -1;
-
-const getNitterLinks = async (links) => {
-	const instancesStart = "#list-of-public-nitter-instances";
-	const instancesEnd = "#tor-hidden-service";
-	const nitterLinks = [];
-	let started = false;
-	let finished = false;
-	for (const link of links) {
-		const url = await link.getAttribute("href");
-		if (url === instancesEnd) finished = true;
-		if (started && !finished && !isCertLink(url)) nitterLinks.push(url);
-		if (url === instancesStart) started = true;
-	}
-	print({ nitterLinks });
-	return nitterLinks;
-};
 
 const getGoodInstances = async (nitterLinks) => {
 	const goodInstances = [];
@@ -35,39 +13,52 @@ const getGoodInstances = async (nitterLinks) => {
 };
 
 const manualInstances = [
-	"https://nitter.42l.fr",
-	"https://nitter.pussthecat.org",
+	"https://nitter.lacontrevoie.fr",
+	"https://nitter.nixnet.services",
 	"https://nitter.fdn.fr",
 	"https://nitter.1d4.us",
 	"https://nitter.kavin.rocks",
 	"https://nitter.unixfox.eu",
-	"https://nitter.domain.glass",
-	"https://nitter.eu",
-	"https://nitter.namazso.eu",
-	"https://nitter.namazso.eu",
-	"https://nitter.actionsack.com",
 	"https://nitter.moomoo.me",
-	"https://bird.trom.tf",
 	"https://nitter.it",
-	"https://nitter.grimneko.de",
-	"https://n.hyperborea.cloud",
-	"https://nitter.ca",
-	"https://twitter.076.ne.jp",
-	"https://nitter.mstdn.social",
+	"https://twitter.censors.us",
+	"https://twitter.owacon.moe",
 	"https://nitter.fly.dev",
 	"https://notabird.site",
 	"https://nitter.weiler.rocks",
-	"https://nitter.silkky.cloud",
 	"https://nitter.sethforprivacy.com",
 	"https://nitter.cutelab.space",
 	"https://nitter.nl",
 	"https://nitter.mint.lgbt",
-	"https://nitter.tokhmi.xyz",
-	"https://nitter.bus-hit.me",
-	"https://fuckthesacklers.network",
-	"https://nitter.govt.land",
-	"https://nitter.datatunnel.xyz",
 	"https://nitter.esmailelbob.xyz",
+	"https://tw.artemislena.eu",
+	"https://nitter.tiekoetter.com",
+	"https://nitter.privacy.com.de",
+	"https://nitter.poast.org",
+	"https://nitter.bird.froth.zone",
+	"https://twitter.dr460nf1r3.org",
+	"https://nitter.garudalinux.org",
+	"https://nitter.cz",
+	"https://nitter.privacydev.net",
+	"https://tweet.lambda.dance",
+	"https://nitter.kylrth.com",
+	"https://unofficialbird.com",
+	"https://nitter.projectsegfau.lt",
+	"https://nitter.eu.projectsegfau.lt",
+	"https://singapore.unofficialbird.com",
+	"https://canada.unofficialbird.com",
+	"https://india.unofficialbird.com",
+	"https://nederland.unofficialbird.com",
+	"https://uk.unofficialbird.com",
+	"https://nitter.privacytools.io",
+	"https://nitter.sneed.network",
+	"https://n.sneed.network",
+	"https://nitter.smnz.de",
+	"https://nitter.twei.space",
+	"https://nitter.inpt.fr",
+	"https://nitter.d420.de",
+	"https://nitter.caioalonso.com",
+	"https://nitter.at",
 ];
 
 // eslint-disable-next-line no-unused-vars
