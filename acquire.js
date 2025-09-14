@@ -13,6 +13,13 @@ const getGoodInstances = async (nitterLinks) => {
 };
 
 const manualInstances = [
+	"https://xcancel.com",
+	"https://nitter.poast.org",
+	"https://nitter.privacyredirect.com",
+	"https://lightbrd.com",
+	"https://nitter.space",
+	"https://nitter.tiekoetter.com",
+	"https://nuku.trabun.org",
 	"https://nitter.lacontrevoie.fr",
 	"https://nitter.nixnet.services",
 	"https://nitter.fdn.fr",
