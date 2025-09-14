@@ -1,6 +1,6 @@
 const express = require("express");
 const acquireInstances = require("./acquire");
-const morgan = require("morgan");
+// const morgan = require("morgan");
 const { createAccessLog } = require("./logging");
 const { instanceWithPath, print } = require("./util");
 const { checkInterval } = require("./config");
@@ -8,7 +8,7 @@ const { checkInterval } = require("./config");
 async function serve() {
 	const app = express();
 	const port = process.env.PORT || 8888;
-	app.use(morgan("combined", { stream: createAccessLog() }));
+	// app.use(morgan("combined", { stream: createAccessLog() }));
 
 	let instances = await acquireInstances();
 	setInterval(async () => {
